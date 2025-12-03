@@ -1,0 +1,57 @@
+****************************************
+     CÓDIGO DIAPOSITIVA 7
+****************************************
+
+class Program
+{
+   static void Main(string[] args)
+   {
+       ImprimirA();
+       for (int i = 1; i <= 100; i++)
+       {
+           Console.Write("-");
+       }
+       Console.WriteLine();       
+   }
+   static void ImprimirA()
+   {
+       for (int i = 1; i <= 1000; i++)
+       {
+           Console.Write("A");
+       }
+       Console.WriteLine(" FIN ");
+   }
+}
+
+
+****************************************
+     CÓDIGO DIAPOSITIVA 17
+****************************************
+
+class Program
+{
+   static void Main(string[] args)
+   {
+       Task t = Print();
+       for (int i = 1; i <= 100; i++)
+       {
+           Console.Write("-");
+       }
+       Console.WriteLine();
+       t.Wait();
+   }
+   static Task Print()
+   {
+       Task t = new Task(ImprimirA);
+       t.Start();
+       return t;
+   }
+   static void ImprimirA()
+   {
+       for (int i = 1; i <= 1000; i++)
+       {
+           Console.Write("A");
+       }
+       Console.WriteLine(" FIN ");
+   }
+}
